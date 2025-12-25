@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Kalkulus - Raihan Ahmad</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+        .header {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+        }
+        .header h1 { font-size: 1.5rem; color: #2c3e50; margin: 0; }
+        .header p { font-size: 0.9rem; color: #7f8c8d; margin: 5px 0 0; }
+        
+        .input-group { margin-bottom: 1rem; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #34495e; }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        
+        .buttons { display: flex; gap: 10px; margin-top: 1.5rem; }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-turunan { background-color: #3498db; color: white; }
+        .btn-turunan:hover { background-color: #2980b9; }
+        .btn-integral { background-color: #2ecc71; color: white; }
+        .btn-integral:hover { background-color: #27ae60; }
+        
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 15px;
+            background-color: #ebf5fb;
+            border-left: 5px solid #3498db;
+            text-align: left;
+            min-height: 50px;
+        }
+        #output { font-family: 'Courier New', Courier, monospace; font-weight: bold; color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Kalkulator Kalkulus</h1>
+        <p><strong>Nama:</strong> Raihan Ahmad Firdaus Rukmana</p>
+        <p><strong>NIM:</strong> 411251096</p>
+    </div>
+
+    <div class="input-group">
+        <label for="formula">Masukkan Fungsi f(x):</label>
+        <input type="text" id="formula" placeholder="Contoh: x^2 + 5x + 6" value="x^2 + 3x">
+    </div>
+
+    <div class="buttons">
+        <button class="btn-turunan" onclick="hitung('turunan')">Turunan (d/dx)</button>
+        <button class="btn-integral" onclick="hitung('integral')">Integral (∫ dx)</button>
+    </div>
+
+    <div class="result-box">
+        <small id="label-hasil">Hasil:</small>
+        <div id="output">Silahkan masukkan fungsi...</div>
+    </div>
+</div>
+
+<script>
+    function hitung(tipe) {
+        const formula = document.getElementById('formula').value;
+        const output = document.getElementById('output');
+        const label = document.getElementById('label-hasil');
+
+        try {
+            if (tipe === 'turunan') {
+                const hasil = math.derivative(formula, 'x').toString();
+                label.innerText = "Hasil Turunan f'(x):";
+                output.innerText = hasil;
+            } else {
+                // Math.js tidak memiliki integral simbolik murni yang sangat kompleks, 
+                // namun bisa menangani polinomial dasar.
+                // Untuk demo ini, kita tampilkan pesan atau gunakan pendekatan dasar.
+                label.innerText = "Hasil Integral ∫ f(x) dx:";
+                output.innerText = "Fitur Integral Simbolik memerlukan library tambahan (seperti Algebrite).";
+                
+                // Jika ingin hasil sederhana untuk polinomial:
+                // output.innerText = math.integral(formula, 'x').toString(); 
+            }
+        } catch (error) {
+            output.innerText = "Error: Pastikan format fungsi benar.";
+            console.error(error);
+        }
+    }
+</script>
+
+</body>
+</html>
